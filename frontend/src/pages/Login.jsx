@@ -2,6 +2,8 @@ import axios from 'axios'
 import { useNavigate } from "react-router-dom"
 import { serverUrl } from "../main"
 import { useState } from "react"
+import { useDispatch} from 'react-redux'
+import { setUserData } from '../redux/userSlice'
 
 
 function Login() {
@@ -10,6 +12,8 @@ function Login() {
   let [password,setPassword] = useState("")
   let [loading,setLoading] = useState(false);
   let [err,setErr] = useState("")
+  let dispatch = useDispatch()
+
   const handleLogin = async(e)=>{
      e.preventDefault()
       setLoading(true)
@@ -17,7 +21,7 @@ function Login() {
        let result = await axios.post(`${serverUrl}/api/auth/login` ,{
         email,password
        },{withCredentials : true})
-       console.log(result)
+       dispatch(setUserData(result.data))
        setEmail("")
        setPassword("")
        setLoading(false)
