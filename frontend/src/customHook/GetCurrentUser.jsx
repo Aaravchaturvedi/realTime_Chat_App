@@ -1,13 +1,13 @@
 import axios from "axios"
 import { useEffect } from "react"
 import { serverUrl } from './../main';
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch} from "react-redux";
 import { setUserData } from "../redux/userSlice";
 
 
 const GetCurrentUser = () => {
     let dispatch = useDispatch()
-    let {userData} = useSelector(state=>state.user)
+   // let {userData} = useSelector(state=>state.user)
     useEffect(()=>{
         const fetchUser = async ()=>{
             try {
@@ -15,10 +15,13 @@ const GetCurrentUser = () => {
                 dispatch(setUserData(result.data))
             } catch (error) {
                 console.log(error)
+                 dispatch(setUserData(null))   // ✅ important
             }
         }
         fetchUser()
-    },[userData])
+    },[])
+
+    return null
 }
 
 export default GetCurrentUser

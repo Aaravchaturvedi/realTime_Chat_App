@@ -1,11 +1,12 @@
-import express from "express"
 import dotenv from "dotenv"
+dotenv.config()
+
+import express from "express"
 import connectDb from "./config/db.js" //db.js likhna 
 import authRouter from "./routes/auth.routes.js"
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import userRouter from "./routes/user.routes.js"
-dotenv.config()
 
 const port = process.env.PORT || 5000
 
