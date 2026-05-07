@@ -7,6 +7,7 @@ import { useRef, useState } from "react";
 import { setUserData } from '../redux/userSlice'
 import axios from "axios";
 import { serverUrl } from "../main";
+import toast from "react-hot-toast";
 
 
 const Profile = () => {
@@ -39,6 +40,7 @@ const Profile = () => {
       let result = await axios.put(`${serverUrl}/api/user/profile`,formData,{withCredentials:true})
       setSaving(false)
       dispatch(setUserData(result.data))
+      toast.success("Profile Updated Successfully")
     } catch (error) {
       console.log("error from handleProfile" + error)
       setSaving(false)

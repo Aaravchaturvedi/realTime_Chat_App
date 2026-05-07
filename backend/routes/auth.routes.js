@@ -5,7 +5,7 @@ const authRouter = express.Router()
 
 authRouter.post("/signup",signUp) //frontend se req
 authRouter.post("/login",login) //frontend se req
-authRouter.get("logout",logOut) // frontend se koi req nhi le rhe
+authRouter.get("/logout",logOut) // frontend se koi req nhi le rhe
 
 
 export  default authRouter

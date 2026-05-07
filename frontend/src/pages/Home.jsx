@@ -1,8 +1,11 @@
+import MessageArea from '../components/MessageArea';
+import SideBar from './../components/SideBar';
 
 const Home = () => {
   return (
-    <div>
-        Home Page
+    <div className='w-full h-[100vh] flex '>
+        <SideBar/>
+        <MessageArea/>
     </div>
   )
 }

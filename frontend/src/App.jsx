@@ -5,6 +5,7 @@ import GetCurrentUser from './customHook/GetCurrentUser.jsx'
 import { useSelector } from 'react-redux'
 import Home from './pages/Home';
 import Profile from './pages/Profile';
+import GetOtherUsers from './customHook/GetOtherUsers.jsx'
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
     // </Routes>
       <>
       <GetCurrentUser />
+      <GetOtherUsers />
 
       {/* 🔥 sabse important */}
       {loading ? (
