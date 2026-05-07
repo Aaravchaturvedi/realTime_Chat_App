@@ -6,27 +6,38 @@ import { BiLogOutCircle } from "react-icons/bi";
 import { useState } from "react";
 import axios from "axios";
 import { serverUrl } from "../main";
-import { setOtherUsers, setUserData } from "../redux/userSlice";
+import {
+  setOtherUsers,
+  setSelectedUser,
+  setUserData,
+} from "../redux/userSlice";
 import { useNavigate } from "react-router-dom";
 
 const SideBar = () => {
-  let { userData, otherUsers } = useSelector((state) => state.user);
+  let { userData, otherUsers, selectedUser } = useSelector(
+    (state) => state.user,
+  );
   let [search, setSearch] = useState(false);
-  let dispatch = useDispatch()
-  let navigate = useNavigate()
-  const handleLogOut = async()=>{
+  let dispatch = useDispatch();
+  let navigate = useNavigate();
+  const handleLogOut = async () => {
     try {
-      await axios.get(`${serverUrl}/api/auth/logout`,{withCredentials :true})
-      dispatch(setUserData(null))
-      dispatch(setOtherUsers(null))
-      navigate("/login")
+      await axios.get(`${serverUrl}/api/auth/logout`, {
+        withCredentials: true,
+      });
+      dispatch(setUserData(null));
+      dispatch(setOtherUsers(null));
+      navigate("/login");
     } catch (error) {
-      console.log({message:`handle logout error ${error}`})
+      console.log("handle logout error", error);
     }
-  }
+  };
   return (
-    <div className="lg:w-[30%] w-full h-full bg-slate-200 ">
-      <div className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center mt-[10px] bg-[#20c7ff] shadow-gray-500 text-gray-700 shadow-lg fixed bottom-[20px] left-[10px] cursor-pointer" onClick={handleLogOut}>
+    <div className={`lg:w-[30%] w-full h-full lg:block bg-slate-200 ${!selectedUser?"block":"hidden"}`} >
+      <div
+        className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center mt-[10px] bg-[#20c7ff] shadow-gray-500 text-gray-700 shadow-lg fixed bottom-[20px] left-[10px] cursor-pointer"
+        onClick={handleLogOut}
+      >
         <BiLogOutCircle className="w-[25px] h-[25px]" />
       </div>
       <div className="w-full h-[300px] bg-[#20c7ff] rounded-b-[30%] shadow-gray-400 shadow-lg flex flex-col  justify-center px-[20px]">
@@ -35,7 +46,10 @@ const SideBar = () => {
           <h1 className="text-gray-800 font-bold text-[25px]">
             Hii , {userData?.name || "User"}
           </h1>
-          <div className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center bg-white cursor-pointer shadow-gray-500 shadow-lg" onClick={()=>navigate("/profile")}>
+          <div
+            className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center bg-white cursor-pointer shadow-gray-500 shadow-lg"
+            onClick={() => navigate("/profile")}
+          >
             <img
               src={userData?.image || dp}
               alt=""
@@ -53,7 +67,10 @@ const SideBar = () => {
             </div>
           )}
           {search && (
-            <form className="w-full h-[60px]  bg-white shadow-gray-500 shadow-lg flex items-center gap-[10px] mt-[10px] rounded-full overflow-hidden px-[20px]">
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="w-full h-[60px]  bg-white shadow-gray-500 shadow-lg flex items-center gap-[10px] mt-[10px] rounded-full overflow-hidden px-[20px]"
+            >
               <IoIosSearch className="w-[25px] h-[25px] " />
               <input
                 type="text"
@@ -66,32 +83,51 @@ const SideBar = () => {
               />
             </form>
           )}
-          {!search && otherUsers?.map((user) => (
-            <div key={user._id} className="w-[60px] h-[60px]  mt-[10px] rounded-full overflow-hidden flex justify-center items-center shadow-gray-500 bg-white shadow-lg">
-              <img
-                src={user.image || dp}
-                alt=""
-                className="w-full h-full object-cover"
-              />
-            </div>
-          ))}
-          
-        </div>
-      </div>
-          <div className="w-full h-[60vh] overflow-auto flex flex-col gap-[20px] items-center mt-[20px]">
-            {otherUsers?.map((user) => (
-            <div  key={user._id}  className="w-[95%] h-[60px] flex justify-start items-center gap-[20px] shadow-gray-500 bg-white shadow-lg rounded-full hover:bg-[#78cae5] cursor-pointer">
-              <div className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center shadow-gray-500 bg-white shadow-lg">
+          {!search &&
+            otherUsers?.map((user) => (
+              <div
+                key={user._id}
+                className="w-[60px] h-[60px]  mt-[10px] rounded-full overflow-hidden flex justify-center items-center shadow-gray-500 bg-white shadow-lg"
+              >
                 <img
                   src={user.image || dp}
                   alt=""
                   className="w-full h-full object-cover"
                 />
               </div>
-              <h1 className="text-gray-800 font-semibold text-[20px]">{user.name || user.userName}</h1>
+            ))}
+        </div>
+      </div>
+      <div className="w-full h-[60vh] overflow-auto flex flex-col gap-[20px] items-center mt-[20px]">
+        {otherUsers?.map((user) => (
+          <div
+            key={user._id}
+            onClick={() => dispatch(setSelectedUser(user))}
+            className={`w-[95%] h-[60px] flex justify-start items-center gap-[20px] shadow-gray-500 shadow-lg rounded-full cursor-pointer transition-all duration-200
+
+             ${
+               selectedUser?._id === user._id
+                 ? "bg-[#1797c2] text-white"
+                 : "bg-white hover:bg-[#78cae5]  active:scale-[0.98] transition-all duration-150"
+             }`}
+          >
+            <div className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center shadow-gray-500 bg-white shadow-lg">
+              <img
+                src={user.image || dp}
+                alt=""
+                className="w-full h-full object-cover"
+              />
             </div>
-          ))}
+            <h1
+              className={`font-semibold text-[20px] ${
+                selectedUser?._id === user._id ? "text-white" : "text-gray-800"
+              }`}
+            >
+              {user.name || user.userName}
+            </h1>
           </div>
+        ))}
+      </div>
     </div>
   );
 };
