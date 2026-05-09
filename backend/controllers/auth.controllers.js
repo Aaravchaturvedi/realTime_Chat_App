@@ -2,13 +2,11 @@ import genToken from "../config/token.js";
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import cookie from "cookie-parser";
-import Otp from "../models/otp.model.js"; // Import OTP model
-import sendEmail from "../utils/sendEmail.js"; // Import Email util
+import Otp from "../models/otp.model.js"; 
+import sendEmail from "../utils/sendEmail.js"; 
 import otpGenerator from "otp-generator";
 
-//Singup
-
-// 1. New Function: Send OTP
+// 1. Send OTP
 export const sendOTP = async (req, res) => {
   try {
     const { email } = req.body;
@@ -37,14 +35,33 @@ export const sendOTP = async (req, res) => {
   } catch (error) {
     return res.status(500).json({ message: `OTP Error: ${error.message}` });
   }
-};
+}
 
-// 2. Updated Signup: Now requires OTP
+// 2. NEW FUNCTION: Verify OTP Only (For Step 2 of your frontend)
+export const verifyOTP = async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+
+    // Just check if it exists and matches
+    const otpCheck = await Otp.findOne({ email, otp });
+    
+    if (!otpCheck) {
+      return res.status(400).json({ message: "Invalid or expired OTP" });
+    }
+
+    // Don't delete the OTP yet! We need it for the final signup step.
+    return res.status(200).json({ message: "OTP verified successfully" });
+  } catch (error) {
+    return res.status(500).json({ message: `Verify OTP Error: ${error.message}` });
+  }
+}
+
+// 3. Updated Signup: Requires OTP and deletes it after success
 export const signUp = async (req, res) => {
   try {
-    const { userName, email, password, otp } = req.body; // Added otp here
+    const { userName, email, password, otp } = req.body; 
 
-    // A. Verify OTP first
+    // A. Verify OTP one last time for security
     const otpCheck = await Otp.findOne({ email, otp });
     if (!otpCheck) {
       return res.status(400).json({ message: "Invalid or expired OTP" });
@@ -79,7 +96,7 @@ export const signUp = async (req, res) => {
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      sameSite: "Strict",
+      sameSite: "Lax",
       secure: false,
     });
 
@@ -87,10 +104,9 @@ export const signUp = async (req, res) => {
   } catch (error) {
     return res.status(500).json({ message: `signup error ${error}` });
   }
-};
+}
 
-//Login
-
+// Login
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -112,7 +128,7 @@ export const login = async (req, res) => {
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000, //it is 7day
-      sameSite: "Strict",
+      sameSite: "Lax",
       secure: false,
     });
 
@@ -120,10 +136,9 @@ export const login = async (req, res) => {
   } catch (error) {
     return res.status(500).json({ message: `login error ${error}` });
   }
-};
+}
 
-//Logout
-
+// Logout
 export const logOut = async (req, res) => {
   try {
     res.clearCookie("token");
@@ -131,4 +146,4 @@ export const logOut = async (req, res) => {
   } catch (error) {
     return res.status(500).json({ message: `logOut error ${error}` });
   }
-};
+}

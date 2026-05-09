@@ -20,7 +20,7 @@ function App() {
     // </Routes>
       <>
       <GetCurrentUser />
-      <GetOtherUsers />
+      { userData && <GetOtherUsers />}
 
       {/* 🔥 sabse important */}
       {loading ? (

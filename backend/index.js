@@ -7,6 +7,7 @@ import authRouter from "./routes/auth.routes.js"
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import userRouter from "./routes/user.routes.js"
+import messageRouter from "./routes/message.routes.js"
 
 const port = process.env.PORT || 5000
 
@@ -21,6 +22,7 @@ app.use(express.json()) // ye middleware hume lagana pdta hai agr hum body se da
 app.use(cookieParser()) // ye bhi
 app.use("/api/auth",authRouter)
 app.use("/api/user",userRouter)
+app.use("/api/message",messageRouter)
 
 
 //porject is local host port pe dikhega

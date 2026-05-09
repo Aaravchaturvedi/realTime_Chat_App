@@ -27,6 +27,7 @@ const SideBar = () => {
       });
       dispatch(setUserData(null));
       dispatch(setOtherUsers(null));
+      dispatch(setSelectedUser(null))
       navigate("/login");
     } catch (error) {
       console.log("handle logout error", error);
@@ -47,7 +48,7 @@ const SideBar = () => {
             Hii , {userData?.name || "User"}
           </h1>
           <div
-            className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center bg-white cursor-pointer shadow-gray-500 shadow-lg"
+            className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center bg-white cursor-pointer shadow-gray-500 shadow-lg transition-all duration-200 hover:scale-110 active:scale-95"
             onClick={() => navigate("/profile")}
           >
             <img
