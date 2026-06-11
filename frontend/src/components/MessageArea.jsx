@@ -11,17 +11,18 @@ import SenderMessage from "./SenderMessage";
 import ReceiverMessage from "./ReceiverMessage";
 import { serverUrl } from "./../main";
 import axios from "axios";
-import { setMessages } from "../redux/messageSlice";
+import { addMessage} from "../redux/messageSlice";
+import { useEffect } from "react";
 
 const MessageArea = () => {
-  let { selectedUser, userData } = useSelector((state) => state.user);
+  let { selectedUser, userData ,socket } = useSelector((state) => state.user);
+  let { messages } = useSelector((state) => state.message);
   let dispatch = useDispatch();
   let [showPicker, setShowPicker] = useState(false);
   let [input, setInput] = useState("");
   let [frontendImage, setFrontendImage] = useState(null);
   let [backendImage, setBackendImage] = useState(null);
   let image = useRef();
-  let { messages } = useSelector((state) => state.message);
   const handleImage = (e) => {
     let file = e.target.files[0];
     if (!file) return;
@@ -43,7 +44,7 @@ const MessageArea = () => {
         formData,
         { withCredentials: true },
       );
-      dispatch(setMessages([...(messages || []), result.data]))
+      dispatch(addMessage(result.data))
       setInput("");
       setFrontendImage(null);
       setBackendImage(null);
@@ -54,6 +55,22 @@ const MessageArea = () => {
   const onEmojiClick = (emojiData) => {
     setInput((prevInput) => prevInput + emojiData.emoji);
   };
+
+  
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleMessage = (mess) => {
+        dispatch(addMessage(mess));
+    };
+
+    socket.on("newMessage", handleMessage);
+
+    return () => {
+        socket.off("newMessage", handleMessage);
+    };
+}, [socket, dispatch]);
 
   return (
     <div
@@ -79,9 +96,9 @@ const MessageArea = () => {
               {selectedUser?.name || "User"}
             </h1>
           </div>
-          <div className="w-full h-[550px] flex flex-col py-[30px] px-[20px] overflow-auto gap-[20px]">
+          <div className="w-full h-[78vh] flex flex-col py-[50px] px-[20px] overflow-auto gap-[20px]">
             {showPicker && (
-              <div className="absolute bottom-[120px] left-[20px]">
+              <div className="absolute bottom-[120px] left-[20px] z-[100]">
                 <EmojiPicker
                   width={250}
                   height={350}
@@ -91,7 +108,7 @@ const MessageArea = () => {
               </div>
             )}
             {messages?.map((mess) =>
-              mess.sender.toString() === userData._id.toString() ? (
+              mess?.sender?.toString() === userData?._id?.toString() ? (
                 <SenderMessage
                   key={mess._id}
                   image={mess.image}

@@ -6,7 +6,9 @@ const userSlice  =createSlice({
         userData:null,
         otherUsers:null,
         loading: true ,  // ✅ add this
-        selectedUser:null
+        selectedUser:null,
+        socket :null,
+        onlineUsers :null
     },
     reducers:{
         setUserData:(state,action)=>{
@@ -18,10 +20,14 @@ const userSlice  =createSlice({
         },
         setSelectedUser:(state,action)=>{
             state.selectedUser = action.payload
+        },setSocket:(state,action)=>{
+            state.socket = action.payload
+        },setOnlineUsers:(state,action)=>{
+            state.onlineUsers = action.payload
         }
     }
 })
 
-export const {setUserData,setOtherUsers,setSelectedUser} = userSlice.actions
+export const {setUserData,setOtherUsers,setSelectedUser,setSocket,setOnlineUsers} = userSlice.actions
 
 export default userSlice.reducer

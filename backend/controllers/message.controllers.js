@@ -1,5 +1,6 @@
 
 import uploadOnCloudinary from '../config/cloudinary.js';
+import { io,getReceiverSocketId } from '../socket/socket.js';
 import Conversation from './../models/conversation.model.js';
 import Message from './../models/message.model.js';
 export const sendMessage = async (req,res) =>{
@@ -32,6 +33,10 @@ export const sendMessage = async (req,res) =>{
             await conversation.save()
         }
 
+        const receiverSocketId = getReceiverSocketId(receiver)
+        if(receiverSocketId){
+            io.to(receiverSocketId).emit("newMessage",newMessage)
+        }
         return res.status(201).json(newMessage)
 
     } catch (error) {

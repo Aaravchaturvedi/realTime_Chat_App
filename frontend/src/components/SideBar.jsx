@@ -14,7 +14,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 const SideBar = () => {
-  let { userData, otherUsers, selectedUser } = useSelector(
+  let { userData, otherUsers, selectedUser,onlineUsers } = useSelector(
     (state) => state.user,
   );
   let [search, setSearch] = useState(false);
@@ -34,7 +34,7 @@ const SideBar = () => {
     }
   };
   return (
-    <div className={`lg:w-[30%] w-full h-full lg:block bg-slate-200 ${!selectedUser?"block":"hidden"}`} >
+    <div className={`lg:w-[30%] w-full h-full overflow-hidden lg:block bg-slate-200 ${!selectedUser?"block":"hidden"}`} >
       <div
         className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center mt-[10px] bg-[#20c7ff] shadow-gray-500 text-gray-700 shadow-lg fixed bottom-[20px] left-[10px] cursor-pointer"
         onClick={handleLogOut}
@@ -58,7 +58,7 @@ const SideBar = () => {
             />
           </div>
         </div>
-        <div className="w-full flex items-center gap-[20px]">
+        <div className="w-full flex items-center gap-[20px] overflow-y-auto py-[15px]"> 
           {!search && (
             <div
               className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center mt-[10px] bg-white shadow-gray-500 shadow-lg cursor-pointer"
@@ -86,15 +86,19 @@ const SideBar = () => {
           )}
           {!search &&
             otherUsers?.map((user) => (
+              onlineUsers?.includes(user._id) &&
+              <div className="relative rounded-full shadow-gray-500 bg-white shadow-lg flex justify-center items-center  mt-[10px] ">
               <div
                 key={user._id}
-                className="w-[60px] h-[60px]  mt-[10px] rounded-full overflow-hidden flex justify-center items-center shadow-gray-500 bg-white shadow-lg"
+                className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center "
               >
                 <img
                   src={user.image || dp}
                   alt=""
                   className="w-full h-full object-cover"
                 />
+              </div>
+                <span className="w-[12px] h-[12px] rounded-full absolute bottom-[6px] right-[-1px] bg-[#29f029] shadow-gray-500 shadow-md"></span>
               </div>
             ))}
         </div>
@@ -112,13 +116,20 @@ const SideBar = () => {
                  : "bg-white hover:bg-[#78cae5]  active:scale-[0.98] transition-all duration-150"
              }`}
           >
-            <div className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center shadow-gray-500 bg-white shadow-lg">
-              <img
-                src={user.image || dp}
-                alt=""
-                className="w-full h-full object-cover"
-              />
-            </div>
+             <div className="relative rounded-full shadow-gray-500 bg-white shadow-lg flex justify-center items-center  mt-[10px] ">
+              <div
+                key={user._id}
+                className="w-[60px] h-[60px] rounded-full overflow-hidden flex justify-center items-center "
+              >
+                <img
+                  src={user.image || dp}
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              {onlineUsers?.includes(user._id) &&
+                <span className="w-[12px] h-[12px] rounded-full absolute bottom-[6px] right-[-1px] bg-[#29f029] shadow-gray-500 shadow-md"></span>}
+              </div>
             <h1
               className={`font-semibold text-[20px] ${
                 selectedUser?._id === user._id ? "text-white" : "text-gray-800"

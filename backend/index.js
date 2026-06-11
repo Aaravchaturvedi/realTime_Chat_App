@@ -8,10 +8,10 @@ import cookieParser from "cookie-parser"
 import cors from "cors"
 import userRouter from "./routes/user.routes.js"
 import messageRouter from "./routes/message.routes.js"
+import { app, server } from "./socket/socket.js"
 
 const port = process.env.PORT || 5000
 
-const app = express()
 
 // server
 app.use(cors({
@@ -26,7 +26,7 @@ app.use("/api/message",messageRouter)
 
 
 //porject is local host port pe dikhega
-app.listen(port,()=>{
+server.listen(port,()=>{
     connectDb()
     console.log("server started")
 })
