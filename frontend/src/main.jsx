@@ -8,7 +8,7 @@ import { store } from './redux/store.js'
 import { Toaster } from "react-hot-toast";
 import { ThemeProvider } from "./context/ThemeContext";
 
-export const serverUrl = "http://localhost:8000"
+export const serverUrl = "https://realtime-chat-app-backend-8fc5.onrender.com"
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
   <Provider store={store}>
