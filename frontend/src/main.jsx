@@ -6,14 +6,16 @@ import {BrowserRouter} from 'react-router-dom'
 import {Provider} from "react-redux"
 import { store } from './redux/store.js'
 import { Toaster } from "react-hot-toast";
-
+import { ThemeProvider } from "./context/ThemeContext";
 
 export const serverUrl = "http://localhost:8000"
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
-    <Provider store = {store}>
-      <App/>
-       <Toaster />
-    </Provider>
-  </BrowserRouter>
+  <Provider store={store}>
+    <ThemeProvider>
+      <App />
+      <Toaster />
+    </ThemeProvider>
+  </Provider>
+</BrowserRouter>
 )

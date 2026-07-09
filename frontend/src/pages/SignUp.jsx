@@ -107,10 +107,10 @@ function SignUp() {
   };
 
   return (
-    <div className="w-full h-[100vh] bg-slate-200 flex items-center justify-center">
-      <div className="w-full max-w-[500px] min-h-[500px] bg-white rounded-lg shadow-gray-400 shadow-lg flex flex-col gap-[30px] pb-10">
-        <div className="w-full h-[180px] bg-[#20c7ff] rounded-b-[30%] shadow-gray-400 shadow-lg flex items-center justify-center">
-          <h1 className="text-gray-600 font-bold text-[30px]">
+    <div className="w-full h-[100vh] bg-slate-200 dark:bg-[#181818] flex items-center justify-center">
+      <div className="w-full max-w-[500px] min-h-[500px] bg-white dark:bg-[#1f1f1f] rounded-lg shadow-gray-400 shadow-lg dark:shadow-none dark:border dark:border-gray-700 flex flex-col gap-[30px] pb-10">
+        <div className="w-full h-[180px] bg-[#20c7ff] rounded-b-[30%] shadow-gray-400 shadow-lg dark:shadow-none dark:border dark:border-gray-700 flex items-center justify-center">
+          <h1 className="text-gray-600 dark:text-white font-bold text-[30px]">
             Welcome to <span className="text-white"> JustChat</span>
           </h1>
         </div>
@@ -130,7 +130,7 @@ function SignUp() {
               type="email"
               placeholder="Enter your email"
               required
-              className="w-[90%] h-[60px] outline-none border-2 border-[#20c7ff] px-[20px] bg-white rounded-lg shadow-gray-200 shadow-lg text-gray-700 text-[19px]"
+              className="w-[90%] h-[60px] outline-none border-2 border-[#20c7ff] px-[20px] bg-white dark:bg-[#1f1f1f] rounded-lg shadow-gray-200 shadow-lg dark:shadow-none dark:border dark:border-gray-700 text-gray-700 dark:text-white text-[19px]"
               onChange={(e) => setEmail(e.target.value)}
               value={email}
             />
@@ -139,7 +139,7 @@ function SignUp() {
 
             <button
               disabled={otpSending}
-              className="px-[20px] py-[10px] bg-[#20c7ff] rounded-2xl shadow-lg text-[20px] w-[200px] mt-[10px] font-semibold text-white"
+              className="px-[20px] py-[10px] bg-[#20c7ff] rounded-2xl shadow-lg dark:shadow-none dark:border dark:border-gray-700 text-[20px] w-[200px] mt-[10px] font-semibold text-white"
             >
               {otpSending ? "Sending OTP..." : "Get OTP"}
             </button>
@@ -153,7 +153,7 @@ function SignUp() {
             className="w-full flex flex-col gap-[15px] items-center"
             onSubmit={handleVerifyOtp}
           >
-            <p className="text-gray-500 font-semibold">
+            <p className="text-gray-500  dark:text-white font-semibold">
               Enter the OTP sent to {email}
             </p>
 
@@ -161,7 +161,7 @@ function SignUp() {
               type="text"
               placeholder="Enter OTP"
               required
-              className="w-[90%] h-[60px] outline-none border-2 border-orange-400 px-[20px] bg-orange-50 rounded-lg shadow-lg text-gray-700 text-[19px]"
+              className="w-[90%] h-[60px] outline-none border-2 border-orange-400 px-[20px] bg-orange-50 rounded-lg shadow-lg dark:shadow-none dark:border dark:border-gray-700 text-gray-700 dark:text-white text-[19px]"
               onChange={(e) => setOtp(e.target.value)}
               value={otp}
             />
@@ -170,23 +170,23 @@ function SignUp() {
 
             <button
               disabled={otpVerifying}
-              className="px-[20px] py-[10px] bg-orange-400 rounded-2xl shadow-lg text-[20px] w-[200px] mt-[10px] font-semibold text-white"
+              className="px-[20px] py-[10px] bg-orange-400 rounded-2xl  dark:shadow-none dark:border dark:border-gray-700 text-[20px] w-[200px] mt-[10px] font-semibold text-white"
             >
               {otpVerifying ? "Verifying..." : "Verify OTP"}
             </button>
 
             <div className="flex gap-4 mt-2">
               <p
-                className="text-sm text-gray-500 cursor-pointer hover:underline hover:text-[#20c7ff]"
+                className="text-sm text-gray-500 dark:text-white cursor-pointer hover:underline hover:text-[#20c7ff]"
                 onClick={() => handleSendOtp()}
               >
                 {otpSending ? "Sending OTP..." : "Resend OTP"}
               </p>
 
-              <p className="text-sm text-gray-500">|</p>
+              <p className="text-sm text-gray-500 dark:text-white">|</p>
 
               <p
-                className="text-sm text-gray-500 cursor-pointer hover:underline"
+                className="text-sm text-gray-500 dark:text-white cursor-pointer hover:underline"
                 onClick={() => {
                   setStep(1);
                   setErr("");
@@ -214,7 +214,7 @@ function SignUp() {
               type="text"
               placeholder="Choose a Username"
               required
-              className="w-[90%] h-[60px] outline-none border-2 border-[#20c7ff] px-[20px] bg-white rounded-lg shadow-lg text-gray-700 text-[19px]"
+              className="w-[90%] h-[60px] outline-none border-2 border-[#20c7ff] px-[20px] bg-white dark:bg-[#1f1f1f] rounded-lg shadow-lg dark:shadow-none dark:border dark:border-gray-700 text-gray-700 dark:text-white text-[19px]"
               onChange={(e) => setUserName(e.target.value)}
               value={userName}
             />
@@ -223,7 +223,7 @@ function SignUp() {
               type="password"
               placeholder="Create a Password"
               required
-              className="w-[90%] h-[60px] outline-none border-2 border-[#20c7ff] px-[20px] bg-white rounded-lg shadow-lg text-gray-700 text-[19px]"
+              className="w-[90%] h-[60px] outline-none border-2 border-[#20c7ff] px-[20px] bg-white rounded-lg shadow-lg dark:shadow-none dark:border dark:border-gray-700 text-gray-700 dark:text-white text-[19px]"
               onChange={(e) => setPassword(e.target.value)}
               value={password}
             />
@@ -232,7 +232,7 @@ function SignUp() {
 
             <button
               disabled={loading}
-              className="px-[20px] py-[10px] bg-[#20c7ff] rounded-2xl shadow-lg text-[20px] w-[200px] mt-[10px] font-semibold text-white"
+              className="px-[20px] py-[10px] bg-[#20c7ff] rounded-2xl  dark:shadow-none dark:border dark:border-gray-700 text-[20px] w-[200px] mt-[10px] font-semibold text-white"
             >
               {loading ? "Creating Account..." : "Sign Up"}
             </button>

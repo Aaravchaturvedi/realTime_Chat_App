@@ -74,18 +74,18 @@ const MessageArea = () => {
 
   return (
     <div
-      className={`lg:w-[70%] relative ${selectedUser ? "flex" : "hidden"} lg:flex w-full h-full bg-slate-200 border-l-2 border-gray-300 `}
+      className={`lg:w-[70%] relative ${selectedUser ? "flex" : "hidden"} lg:flex w-full h-full bg-slate-200 dark:bg-[#181818] border-l-2 border-gray-300 `}
     >
       {selectedUser && (
         <div className="w-full h-[100vh] flex flex-col">
-          <div className="w-full h-[100px] bg-[#1797c2] rounded-b-[30px] shadow-gray-400 shadow-lg gap-[20px] flex items-center px-[20px] ">
+          <div className="w-full h-[100px] bg-[#1797c2] rounded-b-[30px] shadow-lg shadow-gray-500  dark:shadow-none dark:border dark:border-gray-700 gap-[20px] flex items-center px-[20px] ">
             <div
               className="cursor-pointer "
               onClick={() => dispatch(setSelectedUser(null))}
             >
               <IoIosArrowRoundBack className="w-[40px] h-[40px] text-white" />
             </div>
-            <div className="w-[50px] h-[50px] rounded-full overflow-hidden flex justify-center items-center bg-white cursor-pointer shadow-gray-500 shadow-lg">
+            <div className="w-[50px] h-[50px] rounded-full overflow-hidden flex justify-center items-center bg-white dark:bg-[#1f1f1f] cursor-pointer shadow-gray-500 shadow-lg dark:shadow-none dark:border dark:border-gray-700">
               <img
                 src={selectedUser?.image || dp}
                 alt=""
@@ -102,7 +102,7 @@ const MessageArea = () => {
                 <EmojiPicker
                   width={250}
                   height={350}
-                  className="shadow-lg"
+                  className="shadow-lg dark:shadow-none dark:border dark:border-gray-700"
                   onEmojiClick={onEmojiClick}
                 />
               </div>
@@ -128,10 +128,10 @@ const MessageArea = () => {
 
       {!selectedUser && (
         <div className="w-full h-full flex flex-col justify-center items-center">
-          <h1 className="text-gray-700 font-bold text-[50px]">
+          <h1 className="text-gray-700 dark:text-white font-bold text-[50px]">
             Welcome to JustChat
           </h1>
-          <span className="text-gray-700 font-semibold text-[30px]">
+          <span className="text-gray-700 dark:text-white font-semibold text-[30px]">
             Start Chatting !
           </span>
         </div>
@@ -142,11 +142,11 @@ const MessageArea = () => {
             <img
               src={frontendImage}
               alt=""
-              className="w-[80px] absolute bottom-[100px] right-[20%] rounded-lg shadow-gray-400 shadow-lg"
+              className="w-[80px] absolute bottom-[100px] right-[20%] rounded-lg shadow-gray-400 shadow-lg dark:shadow-none dark:border dark:border-gray-700"
             />
           )}
           <form
-            className="w-[95%] lg:w-[70%] h-[60px] bg-[#1797c2] shadow-gray-400 shadow-lg rounded-full flex items-center gap-[20px] px-[20px]"
+            className="w-[95%] lg:w-[70%] h-[60px] bg-[#1797c2] shadow-gray-400 shadow-lg  dark:shadow-none dark:border dark:border-gray-700 rounded-full flex items-center gap-[20px] px-[20px]"
             onSubmit={handleSendMessage}
           >
             <div onClick={() => setShowPicker((prev) => !prev)}>
