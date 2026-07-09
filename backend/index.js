@@ -15,7 +15,7 @@ const port = process.env.PORT || 5000
 
 // server
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin:"https://realtime-chat-app-spn1.onrender.com",
     credentials:true
 }))
 app.use(express.json()) // ye middleware hume lagana pdta hai agr hum body se data le rhe hai to (req.body likha hai signup part me)
