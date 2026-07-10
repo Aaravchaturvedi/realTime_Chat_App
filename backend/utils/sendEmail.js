@@ -1,20 +1,20 @@
 import nodemailer from "nodemailer";
+import dns from "dns";
+
+// FORCE Node.js to prioritize IPv4 over IPv6 globally
+if (dns.setDefaultResultOrder) {
+  dns.setDefaultResultOrder("ipv4first");
+}
 
 const sendEmail = async (email, otp) => {
   const transporter = nodemailer.createTransport({
-    // Hardcoding Google's SMTP IPv4 address bypasses Render's IPv6 DNS bug entirely
-    host: "74.125.195.108", 
+    host: "smtp.gmail.com",
     port: 587,
-    secure: false,
+    secure: false, 
     auth: {
       user: process.env.EMAIL_USER,
       pass: process.env.EMAIL_PASS,
     },
-    // Adding tls options helps handle certificate matching for the hardcoded IP
-    tls: {
-      servername: "smtp.gmail.com",
-      rejectUnauthorized: false
-    }
   });
 
   await transporter.sendMail({
