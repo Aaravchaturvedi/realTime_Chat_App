@@ -1,28 +1,28 @@
-import nodemailer from "nodemailer";
-import dns from "dns";
+import { Resend } from "resend";
 
-// FORCE Node.js to prioritize IPv4 over IPv6 globally
-if (dns.setDefaultResultOrder) {
-  dns.setDefaultResultOrder("ipv4first");
-}
+// Initialize Resend with your API key from environment variables
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const sendEmail = async (email, otp) => {
-  const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false, 
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
-  });
+  try {
+    const { data, error } = await resend.emails.send({
+      // While testing on the free tier, you MUST use this "onboarding" email address
+      from: "JustChat Support <onboarding@resend.dev>",
+      to: email,
+      subject: "Your Verification Code",
+      html: `<b>Your OTP is ${otp}</b>. It will expire in 5 minutes.`,
+    });
 
-  await transporter.sendMail({
-    from: `"JustChat Support" <${process.env.EMAIL_USER}>`,
-    to: email,
-    subject: "Your Verification Code",
-    html: `<b>Your OTP is ${otp}</b>. It will expire in 5 minutes.`,
-  });
+    if (error) {
+      console.error("Resend Error Details:", error);
+      throw new Error(`Failed to send email: ${error.message}`);
+    }
+
+    return data;
+  } catch (err) {
+    console.error("Catching Resend Error:", err);
+    throw err;
+  }
 };
 
 export default sendEmail;
